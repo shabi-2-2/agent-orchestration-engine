@@ -1,5 +1,7 @@
 from pydantic import BaseModel
+
 from agent_engine.core.messages import Message
+
 
 class TokenUssage(BaseModel):
   input_tokens:int
@@ -7,6 +9,6 @@ class TokenUssage(BaseModel):
   total_tokens:int
 
 class LLMResponse(BaseModel):
-  message=Message
+  message:Message
   finish_reason:str|None=None
   usage:TokenUssage|None=None
